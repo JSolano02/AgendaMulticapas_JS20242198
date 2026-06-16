@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Multicapas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="contenedor">
+        <section class="encabezado">
+            <div>
+                <span class="etiqueta">Tarea 3</span>
+                <h1>Agenda Multicapas</h1>
+                <p>Registro de contactos conectado al servicio web de la agenda.</p>
+            </div>
+            <button id="btnActualizar" class="boton-secundario" type="button">Actualizar</button>
+        </section>
+
+        <section class="panel">
+            <div class="formulario-titulo">
+                <h2>Nuevo contacto</h2>
+                <span id="estadoFormulario"></span>
+            </div>
+
+            <form id="formContacto" autocomplete="off">
+                <div class="grupo">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos">
+                </div>
+
+                <div class="grupo">
+                    <label for="apellido">Apellido</label>
+                    <input id="apellido" name="apellido" type="text" placeholder="Ej. Rodriguez">
+                </div>
+
+                <div class="grupo">
+                    <label for="telefono">Telefono</label>
+                    <input id="telefono" name="telefono" type="tel" placeholder="Ej. 809-555-1234">
+                </div>
+
+                <button class="boton-principal" type="submit">Guardar contacto</button>
+            </form>
+        </section>
+
+        <section class="listado">
+            <div class="barra-listado">
+                <div>
+                    <h2>Contactos guardados</h2>
+                    <p id="totalContactos">Cargando contactos...</p>
+                </div>
+                <input id="buscar" class="buscar" type="search" placeholder="Buscar contacto">
+            </div>
+
+            <div id="mensaje" class="mensaje oculto"></div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Telefono</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/controllers/agendaController.js"></script>
+</body>
+</html>
